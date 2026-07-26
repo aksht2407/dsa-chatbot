@@ -1,0 +1,41 @@
+Data Structures and Algorithms - Linked Lists
+
+1. Fundamentals of Linked Lists
+A Linked List is a linear data structure where elements (nodes) are stored non-contiguously in memory. Each node consists of two main parts: data field and pointer/reference field to the next node in the sequence.
+
+2. Types of Linked Lists
+- Singly Linked List: Each node points to the next node. Navigation is unidirectional (head to tail). Last node points to None/NULL.
+- Doubly Linked List: Each node contains two pointers: `prev` (pointing to previous node) and `next` (pointing to next node). Allows bidirectional traversal.
+- Circular Linked List: The last node's `next` pointer points back to the `head` node instead of NULL. Can be singly or doubly circular.
+
+3. Time Complexities
+- Access / Search: O(n) time complexity because nodes must be traversed sequentially from head to target index.
+- Insertion at Head: O(1) constant time complexity.
+- Insertion at Tail (with tail pointer): O(1) time complexity.
+- Insertion in Middle (given node reference): O(1) time complexity.
+- Deletion at Head: O(1) constant time.
+- Deletion at Tail: O(n) in singly linked list (requires finding second-to-last node), O(1) in doubly linked list.
+- Space Complexity: O(n) space + extra memory per node for storing pointers (unlike arrays).
+
+4. Fast and Slow Pointer Technique (Floyd's Cycle Detection / Tortoise and Hare)
+Floyd's algorithm uses two pointers moving at different speeds (slow moves 1 step, fast moves 2 steps):
+- Cycle Detection: If a cycle exists, the fast pointer will eventually catch up and meet the slow pointer (`slow == fast`). If fast reaches NULL, no cycle exists. Time complexity O(n), Space complexity O(1).
+- Finding Cycle Start Node: Once slow and fast meet inside cycle, reset slow to head. Advance both slow and fast by 1 step simultaneously. The node where they meet again is the start node of the cycle.
+- Finding Middle of Linked List: When fast pointer reaches end (NULL or `fast.next` is NULL), slow pointer will be positioned exactly at the middle node of the linked list.
+
+5. Reversing a Singly Linked List
+Reversing a linked list involves re-pointing the `next` pointer of every node to its previous node.
+Iterative Algorithm:
+Maintain three pointers: `prev = None`, `curr = head`, `next_node = None`.
+Loop while `curr` is not None:
+  `next_node = curr.next`
+  `curr.next = prev`
+  `prev = curr`
+  `curr = next_node`
+Return `prev` as new head.
+Time Complexity: O(n), Space Complexity: O(1).
+
+6. Merge Two Sorted Linked Lists
+Given two sorted linked lists, merge them into a single sorted list.
+Algorithm: Use a dummy head node and a current pointer. Compare the heads of both lists, append the smaller node to `curr.next`, and advance that list's pointer. Repeat until one list is empty, then attach remaining nodes.
+Time Complexity: O(n + m), Space Complexity: O(1).

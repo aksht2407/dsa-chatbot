@@ -1,0 +1,44 @@
+Data Structures and Algorithms - Arrays
+
+1. Fundamentals of Arrays
+An array is a contiguous memory data structure that stores collection of elements of the same data type. Each element in an array is identified by an index, starting from 0 in most programming languages. Because elements are stored in contiguous memory locations, accessing an element by its index takes O(1) constant time complexity.
+
+2. Array Operations and Time Complexities
+- Access: O(1) time complexity because memory address calculation is direct: Base Address + Index * Element Size.
+- Search (Unsorted): O(n) linear search required to scan through all elements.
+- Search (Sorted): O(log n) binary search using divide-and-conquer strategy.
+- Insertion at End: Amortized O(1) in dynamic arrays (like Python lists or C++ std::vector).
+- Insertion at Beginning/Middle: O(n) time complexity because subsequent elements must be shifted to the right.
+- Deletion from End: O(1) time complexity.
+- Deletion from Beginning/Middle: O(n) time complexity because remaining elements must be shifted to the left to fill the gap.
+
+3. Dynamic Arrays vs Static Arrays
+Static arrays have a fixed size allocated at compile time. Dynamic arrays automatically resize when full by allocating a new contiguous memory block (typically doubling capacity) and copying existing elements over. Dynamic array insertion takes amortized O(1) time.
+
+4. Two Pointers Technique
+The two-pointer technique uses two integer indices to iterate over an array simultaneously. Common variations:
+- Left and Right Pointers: Useful for sorted arrays (e.g., Two Sum in a sorted array, Container With Most Water, 3Sum). One pointer starts at index 0 and the other at index n-1. Pointers move towards each other based on comparison conditions.
+- Fast and Slow Pointers (Read/Write Pointers): Useful for in-place modifications (e.g., Remove Duplicates from Sorted Array, Move Zeroes).
+
+5. Sliding Window Technique
+Sliding window is an algorithmic approach used to perform operations on a specific subarray window of fixed or variable size.
+- Fixed Size Window: Window size K remains constant. Calculate initial window value, then slide window right by adding the new right element and subtracting the old left element in O(1) per step. Total time complexity O(n).
+- Variable Size Window: Expand window by incrementing right pointer until a condition is met or violated, then shrink window by incrementing left pointer. Used for problems like Longest Substring Without Repeating Characters or Smallest Subarray with Sum >= K.
+
+6. Prefix Sum Technique
+Prefix Sum precomputes cumulative sums of an array into an auxiliary array `prefix`.
+`prefix[i]` stores the sum of elements from index 0 to `i-1`.
+The sum of any subarray from index L to R inclusive can be queried in O(1) time using `prefix[R+1] - prefix[L]`.
+Useful for range sum queries, subarray sum equals K (with Hash Maps), and 2D matrix sum queries.
+
+7. Kadane's Algorithm (Maximum Subarray Sum)
+Kadane's Algorithm finds the contiguous subarray within a one-dimensional numerical array that has the largest sum in O(n) time and O(1) space complexity.
+Algorithm logic: Maintain `max_current` (the maximum subarray sum ending at current position) and `max_global` (the overall maximum sum found so far).
+At each element `x`, `max_current = max(x, max_current + x)`. Update `max_global = max(max_global, max_current)`.
+
+8. Binary Search Algorithm
+Binary Search efficiently finds an element in a sorted array by repeatedly dividing the search space in half.
+Time Complexity: O(log n), Space Complexity: O(1) iterative or O(log n) recursive.
+Algorithm: Maintain `low` and `high` pointers. Calculate `mid = low + (high - low) // 2`.
+Compare target with `array[mid]`. If `array[mid] == target`, return `mid`. If `array[mid] < target`, set `low = mid + 1`. Otherwise set `high = mid - 1`.
+Binary search can also be applied to search spaces that exhibit monotonic properties (Binary Search on Answer).

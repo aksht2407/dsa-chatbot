@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSA RAG Chatbot | AI Algorithms Assistant</title>
+    <!-- Modern Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --bg-card: rgba(18, 26, 43, 0.75);
+            --bg-card-hover: rgba(26, 37, 61, 0.85);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-active: rgba(99, 102, 241, 0.5);
+            
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.35);
+            --accent: #a855f7;
+            --accent-cyan: #06b6d4;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            
+            --user-bubble: linear-gradient(135deg, #4f46e5, #7c3aed);
+            --bot-bubble: rgba(17, 24, 39, 0.8);
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.12) 0px, transparent 50%),
+                radial-gradient(at 50% 50%, rgba(6, 182, 212, 0.08) 0px, transparent 50%);
+            color: var(--text-main);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header Navigation */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 10;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.3rem;
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .brand-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-subtitle {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: #34d399;
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid rgba(52, 211, 153, 0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #34d399;
+            border-radius: 50%;
+            box-shadow: 0 0 8px #34d399;
+        }
+
+        .btn-reindex {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-reindex:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--border-active);
+            transform: translateY(-1px);
+        }
+
+        /* Main Container Layout */
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem;
+            height: calc(100vh - 80px);
+        }
+
+        /* Chat Container */
+        .chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            scroll-behavior: smooth;
+        }
+
+        .chat-container::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-container::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        /* Message Components */
+        .message-row {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            opacity: 0;
+            animation: fadeIn 0.3s forwards ease-out;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(10px); }
+        }
+
+        .message-row.user {
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .message-row.user .avatar {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: #fff;
+        }
+
+        .message-row.bot .avatar {
+            background: rgba(30, 41, 59, 0.9);
+            color: var(--accent-cyan);
+            border: 1px solid var(--border-color);
+        }
+
+        .bubble {
+            max-width: 75%;
+            padding: 1rem 1.25rem;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .message-row.user .bubble {
+            background: var(--user-bubble);
+            color: #ffffff;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-row.bot .bubble {
+            background: var(--bot-bubble);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            border-bottom-left-radius: 4px;
+            backdrop-filter: blur(12px);
+        }
+
+        .bubble code {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #38bdf8;
+        }
+
+        .bubble pre {
+            background: rgba(15, 23, 42, 0.9);
+            padding: 1rem;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 0.8rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .bubble pre code {
+            background: transparent;
+            padding: 0;
+            color: #e2e8f0;
+        }
+
+        /* Suggestion Chips */
+        .chips-section {
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .chips-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+        }
+
+        .chips-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .chip-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: #d1d5db;
+            padding: 0.5rem 0.9rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .chip-btn:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--primary);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* Input Controls */
+        .input-area {
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: center;
+            background: rgba(18, 26, 43, 0.85);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 0.4rem 0.6rem 0.4rem 1.2rem;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: border-color 0.2s ease;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: var(--border-active);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .chat-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.95rem;
+            padding: 0.6rem 0;
+        }
+
+        .chat-input::placeholder {
+            color: #6b7280;
+        }
+
+        .send-btn {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .send-btn:hover {
+            transform: scale(1.05);
+            opacity: 0.95;
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .typing-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0;
+        }
+
+        .typing-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(30, 41, 59, 0.95);
+            border: 1px solid var(--border-active);
+            color: #fff;
+            padding: 0.8rem 1.2rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            box-shadow: var(--shadow-lg);
+            z-index: 100;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="fa-solid fa-brain"></i>
+            </div>
+            <div>
+                <div class="brand-title">DSA RAG Chatbot</div>
+                <div class="brand-subtitle">Strict Vector-Retrieved Algorithms Tutor</div>
+            </div>
+        </div>
+
+        <div class="header-actions">
+            <div class="status-badge">
+                <div class="status-dot"></div>
+                FAISS Vector Store Ready
+            </div>
+            <button class="btn-reindex" id="reindexBtn">
+                <i class="fa-solid fa-rotate-right"></i>
+                Reindex Data
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Chat Content -->
+    <main>
+        <div class="chat-container" id="chatContainer">
+            <!-- Welcome Message -->
+            <div class="message-row bot">
+                <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                <div class="bubble">
+                    <strong>Hello! I am your DSA AI Tutor.</strong><br>
+                    I answer technical questions regarding Data Structures and Algorithms strictly based on the local knowledge base (`Arrays`, `LinkedList`, `Trees`, `Graphs`, `DP`, `Heap`).
+                </div>
+            </div>
+        </div>
+
+        <!-- Preset Topic Chips -->
+        <div class="chips-section">
+            <div class="chips-title">Suggested Questions</div>
+            <div class="chips-grid">
+                <button class="chip-btn" data-query="Explain Merge Sort time complexity and algorithm"><i class="fa-solid fa-code-fork"></i> Merge Sort</button>
+                <button class="chip-btn" data-query="What is a Binary Search Tree and its properties?"><i class="fa-solid fa-diagram-project"></i> Binary Search Tree</button>
+                <button class="chip-btn" data-query="Explain Dynamic Programming vs Greedy Choice"><i class="fa-solid fa-gears"></i> DP vs Greedy</button>
+                <button class="chip-btn" data-query="How does a Heap work and what are its operations?"><i class="fa-solid fa-layer-group"></i> Min/Max Heap</button>
+                <button class="chip-btn" data-query="Explain Floyd Cycle Detection in Linked List"><i class="fa-solid fa-link"></i> Linked List Cycle</button>
+            </div>
+        </div>
+
+        <!-- Input Bar -->
+        <div class="input-area">
+            <div class="input-wrapper">
+                <input type="text" class="chat-input" id="questionInput" placeholder="Ask a question about Data Structures or Algorithms..." autocomplete="off">
+                <button class="send-btn" id="sendBtn" title="Send Question">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        const chatContainer = document.getElementById('chatContainer');
+        const questionInput = document.getElementById('questionInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const reindexBtn = document.getElementById('reindexBtn');
+        const toast = document.getElementById('toast');
+
+        function showToast(message) {
+            toast.innerText = message;
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 3500);
+        }
+
+        function appendMessage(role, text) {
+            const row = document.createElement('div');
+            row.className = `message-row ${role}`;
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'avatar';
+            avatar.innerHTML = role === 'user' ? '<i class="fa-solid fa-user"></i>' : '<i class="fa-solid fa-robot"></i>';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            
+            // Format linebreaks and simple code formatting
+            let formatted = text
+                .replace(/`([^`]+)`/g, '<code>$1</code>')
+                .replace(/\n\n/g, '<br><br>')
+                .replace(/\n/g, '<br>');
+
+            bubble.innerHTML = formatted;
+
+            row.appendChild(avatar);
+            row.appendChild(bubble);
+            chatContainer.appendChild(row);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+            return row;
+        }
+
+        function appendTypingIndicator() {
+            const row = document.createElement('div');
+            row.className = 'message-row bot';
+            row.id = 'typingIndicator';
+            
+            const avatar = document.createElement('div');
+            avatar.className = 'avatar';
+            avatar.innerHTML = '<i class="fa-solid fa-robot"></i>';
+
+            const bubble = document.createElement('div');
+            bubble.className = 'bubble';
+            bubble.innerHTML = `
+                <div class="typing-indicator">
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+            `;
+
+            row.appendChild(avatar);
+            row.appendChild(bubble);
+            chatContainer.appendChild(row);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function removeTypingIndicator() {
+            const indicator = document.getElementById('typingIndicator');
+            if (indicator) indicator.remove();
+        }
+
+        async function sendQuestion(questionText) {
+            const question = questionText || questionInput.value.trim();
+            if (!question) return;
+
+            appendMessage('user', question);
+            questionInput.value = '';
+            sendBtn.disabled = true;
+
+            appendTypingIndicator();
+
+            try {
+                const response = await fetch('/ask', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ question })
+                });
+
+                removeTypingIndicator();
+
+                if (!response.ok) {
+                    const errData = await response.json();
+                    appendMessage('bot', `⚠️ Error: ${errData.detail || 'Failed to get answer'}`);
+                } else {
+                    const data = await response.json();
+                    appendMessage('bot', data.answer);
+                }
+            } catch (err) {
+                removeTypingIndicator();
+                appendMessage('bot', '⚠️ Connection error. Please ensure the server is running.');
+            } finally {
+                sendBtn.disabled = false;
+                questionInput.focus();
+            }
+        }
+
+        sendBtn.addEventListener('click', () => sendQuestion());
+        questionInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') sendQuestion();
+        });
+
+        document.querySelectorAll('.chip-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                sendQuestion(btn.getAttribute('data-query'));
+            });
+        });
+
+        reindexBtn.addEventListener('click', async () => {
+            reindexBtn.disabled = true;
+            reindexBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Indexing...';
+            try {
+                const res = await fetch('/reindex', { method: 'POST' });
+                const data = await res.json();
+                if (res.ok) {
+                    showToast(`✓ Knowledge base reindexed (${data.chunks_indexed} chunks)`);
+                } else {
+                    showToast(`⚠️ Reindexing error: ${data.detail}`);
+                }
+            } catch (e) {
+                showToast('⚠️ Could not connect to reindex endpoint.');
+            } finally {
+                reindexBtn.disabled = false;
+                reindexBtn.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Reindex Data';
+            }
+        });
+    </script>
+</body>
+</html>

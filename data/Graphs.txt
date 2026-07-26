@@ -1,0 +1,37 @@
+Data Structures and Algorithms - Graphs
+
+1. Fundamentals of Graphs
+A Graph is a non-linear data structure consisting of a set of Vertices (nodes, V) and Edges (connections between nodes, E).
+Graph Types:
+- Directed Graph (Digraph): Edges have a direction (u -> v).
+- Undirected Graph: Edges are bidirectional (u <-> v).
+- Weighted Graph: Edges carry numerical weights/costs.
+- Unweighted Graph: All edges have equal weight (cost = 1).
+
+2. Graph Representations
+- Adjacency Matrix: V x V 2D array. `matrix[u][v] = weight`. Space Complexity: O(V^2). Edge lookup: O(1). Best for dense graphs.
+- Adjacency List: Array or Hash Map of lists. `adj[u]` contains list of neighbor vertices connected to `u`. Space Complexity: O(V + E). Neighbor traversal: O(degree(u)). Best for sparse graphs.
+
+3. Graph Traversal Algorithms
+- Breadth-First Search (BFS): Explores graph layer by layer using a Queue.
+  - Used for: Finding shortest path in unweighted graphs, level-order traversal, finding connected components.
+  - Time Complexity: O(V + E), Space Complexity: O(V) for visited set and queue.
+- Depth-First Search (DFS): Explores graph deep along each branch before backtracking using Stack or Recursion.
+  - Used for: Pathfinding, cycle detection, topological sorting, connected components, strongly connected components (Kosaraju/Tarjan).
+  - Time Complexity: O(V + E), Space Complexity: O(V) call stack and visited set.
+
+4. Topological Sorting (Kahn's Algorithm & DFS)
+Topological Sort produces a linear ordering of vertices in a Directed Acyclic Graph (DAG) such that for every directed edge u -> v, vertex u comes before v in ordering.
+- Kahn's Algorithm (BFS-based): Compute in-degree for each node. Push nodes with in-degree 0 into Queue. Pop node from queue, append to result, decrement in-degree of its neighbors. If neighbor in-degree becomes 0, push into queue. If result length != V, graph contains a cycle.
+- Time Complexity: O(V + E), Space Complexity: O(V).
+
+5. Dijkstra's Shortest Path Algorithm
+Dijkstra's algorithm finds single-source shortest paths in weighted graphs with non-negative edge weights.
+Algorithm: Uses a Min-Heap (Priority Queue) storing `(distance, node)`.
+Initialize `dist[source] = 0` and all other distances to infinity. Push `(0, source)` to Min-Heap.
+While Min-Heap is not empty: pop node with minimum distance `d`. If `d > dist[u]`, continue. For each neighbor `v` with weight `w`: if `dist[u] + w < dist[v]`, update `dist[v] = dist[u] + w` and push `(dist[v], v)` to Min-Heap.
+Time Complexity: O((V + E) log V) using Binary Heap / Priority Queue.
+
+6. Cycle Detection Algorithms
+- Undirected Graph: DFS/BFS keeping track of parent node. If neighbor is visited and neighbor != parent, cycle exists. Alternatively, Union-Find (Disjoint Set Union) data structure.
+- Directed Graph: DFS maintaining `visited` set and `in_recursion_stack` (path) set. If neighbor is already in recursion stack, back-edge detected -> cycle exists.

@@ -1,0 +1,23 @@
+Data Structures and Algorithms - Dynamic Programming
+
+1. Fundamentals of Dynamic Programming (DP)
+Dynamic Programming is an algorithmic optimization paradigm used to solve complex problems by breaking them down into simpler subproblems, solving each subproblem once, and storing their solutions to avoid redundant computations.
+
+2. Prerequisites for Dynamic Programming
+A problem can be solved using Dynamic Programming if it satisfies two core properties:
+- Overlapping Subproblems: The problem can be broken down into subproblems which are reused several times (e.g., Fibonacci numbers where fib(n) calls fib(n-1) and fib(n-2)).
+- Optimal Substructure: An optimal solution to the problem can be constructed efficiently from optimal solutions of its subproblems.
+
+3. Approaches to Dynamic Programming
+- Top-Down Approach (Memoization): Uses recursion to solve subproblems starting from target state down to base cases. Stores computed results in a lookup table (Hash Map or Array). Avoids re-computing previously solved subproblems.
+  - Advantages: Solves only required subproblems; intuitive recursive formulation.
+  - Disadvantages: Call stack overhead; potential stack overflow recursion limits.
+- Bottom-Up Approach (Tabulation): Solves subproblems iteratively starting from base cases up to target state. Fills an n-dimensional DP table.
+  - Advantages: Avoids recursion stack overhead; easier space optimization.
+  - Disadvantages: Evaluates all subproblem states even if not strictly required.
+
+4. Classic Dynamic Programming Problems
+- 0/1 Knapsack Problem: Given items with weights and values, find maximum value in knapsack of capacity W where each item can be chosen at most once. DP State: `dp[i][w]` represents max value using first `i` items with capacity `w`. Transition: `dp[i][w] = max(dp[i-1][w], val[i-1] + dp[i-1][w - wt[i-1]])`. Time Complexity: O(n * W), Space Complexity: O(n * W) optimized to O(W).
+- Longest Common Subsequence (LCS): Given strings S1 and S2, find length of longest subsequence present in both. If `S1[i-1] == S2[j-1]`, `dp[i][j] = 1 + dp[i-1][j-1]`. Else `dp[i][j] = max(dp[i-1][j], dp[i][j-1])`. Time Complexity: O(n * m), Space Complexity: O(n * m).
+- Coin Change Problem (Minimum Coins): Find minimum coins needed to make amount A. `dp[i] = min(dp[i], 1 + dp[i - coin])` for each coin. Time Complexity: O(amount * n), Space Complexity: O(amount).
+- Fibonacci Sequence: `dp[i] = dp[i-1] + dp[i-2]`. Space optimized to O(1) by storing last two variables.

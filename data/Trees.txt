@@ -1,0 +1,26 @@
+Data Structures and Algorithms - Trees
+
+1. Fundamentals of Trees
+A Tree is a non-linear, hierarchical data structure consisting of nodes connected by edges. The top node is called the Root. Nodes with no children are called Leaf nodes. The Height of a node is the number of edges on the longest path to a leaf.
+
+2. Binary Trees and Binary Search Trees (BST)
+- Binary Tree: A tree where each node has at most two children, commonly referred to as left child and right child.
+- Binary Search Tree (BST): A binary tree with the BST invariant property: for every node, all values in its left subtree are strictly smaller than node's value, and all values in its right subtree are strictly greater.
+- BST Operations Time Complexity: Search, Insertion, Deletion take O(h) time, where h is height of tree. For balanced BST, h = O(log n). For skewed BST (degenerate tree), h = O(n).
+
+3. Tree Traversal Algorithms
+Depth-First Search (DFS) Traversals (implemented via recursion or stack):
+- Inorder Traversal (Left, Root, Right): Visits nodes in ascending sorted order for a BST.
+- Preorder Traversal (Root, Left, Right): Useful for copying/cloning trees or prefix expressions.
+- Postorder Traversal (Left, Right, Root): Useful for deleting trees, evaluating postfix expressions, or calculating subtree heights bottom-up.
+Breadth-First Search (BFS) / Level-Order Traversal (implemented via Queue):
+- Visits nodes level by level from top to bottom, left to right. Used to find shortest distance in unweighted trees.
+
+4. Lowest Common Ancestor (LCA)
+The Lowest Common Ancestor of two nodes P and Q in a tree is the lowest node that has both P and Q as descendants.
+- In BST: Compare current node value with P and Q. If both values are smaller, move to left child. If both values are greater, move to right child. The node where P and Q split is the LCA. Time complexity O(h).
+- In General Binary Tree: Use recursive postorder DFS. If current node is NULL or equals P or Q, return current node. Recursively search left and right subtrees. If both subtrees return non-NULL, current node is LCA.
+
+5. Tree Height and Balance (AVL & Red-Black Trees)
+- Height of Binary Tree: Calculated recursively as `1 + max(height(left), height(right))`. Base case: height of empty tree is 0 or -1.
+- Balanced Binary Tree: A tree where the height difference (balance factor) between left and right subtrees of every node is at most 1. Self-balancing BSTs like AVL Trees and Red-Black Trees guarantee O(log n) height using tree rotations.

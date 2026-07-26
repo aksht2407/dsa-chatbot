@@ -1,0 +1,24 @@
+Data Structures and Algorithms - Heaps and Priority Queues
+
+1. Fundamentals of Heaps
+A Heap is a complete binary tree that satisfies the Heap Property.
+- Min-Heap Property: The value of every parent node is less than or equal to the values of its children (`parent <= children`). The root contains the global minimum element.
+- Max-Heap Property: The value of every parent node is greater than or equal to the values of its children (`parent >= children`). The root contains the global maximum element.
+
+2. Array Representation of Binary Heap
+Since a heap is a complete binary tree, it can be efficiently stored in a contiguous array without pointers:
+For element at 0-indexed position `i`:
+- Left Child Index: `2 * i + 1`
+- Right Child Index: `2 * i + 2`
+- Parent Index: `(i - 1) // 2`
+
+3. Heap Operations and Time Complexities
+- Peek (Get Min/Max): O(1) constant time (root element `heap[0]`).
+- Insert (Push): Append element to end of array and perform Heapify-Up (Bubble-Up / Shift-Up) until heap property is restored. Time Complexity: O(log n).
+- Extract Min/Max (Pop): Swap root `heap[0]` with last element `heap[n-1]`, remove last element, and perform Heapify-Down (Sink-Down / Shift-Down) on root until heap property is restored. Time Complexity: O(log n).
+- Heapify (Build Heap from Unsorted Array): Bottom-up heap construction algorithm. Run Heapify-Down starting from last non-leaf node `(n // 2 - 1)` down to index 0. Time Complexity: O(n) (rigorously mathematically proven O(n), NOT O(n log n)).
+
+4. Common Interview Applications
+- Priority Queue implementation: Built natively on Heaps.
+- Top K Frequent Elements / Kth Largest Element: Use Min-Heap of size K. Iterate over elements, push to Min-Heap. If size > K, pop minimum. Remaining elements in heap are top K largest. Time Complexity: O(n log k), Space Complexity: O(k).
+- Merge K Sorted Lists: Maintain Min-Heap containing current head node of each of the K sorted lists. Repeatedly extract minimum node, append to output list, and insert next node from that list into heap. Time Complexity: O(N log k) where N is total nodes, Space Complexity: O(k).
